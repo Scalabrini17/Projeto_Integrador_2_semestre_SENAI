@@ -1,0 +1,3 @@
+Forms criado para entrevistas: https://docs.google.com/forms/d/e/1FAIpQLScXtaryrzIx4EfOss31c8gyiT3xquEW4nMCTBNHLajpW9v_Rg/viewform?usp=dialog
+
+O forms ainda está ativo para que os avaliadores possam abrir e ver as perguntas feitas aos stakeholders e possíveis futuros usuários do sistema de Gerenciamento de Empresa
