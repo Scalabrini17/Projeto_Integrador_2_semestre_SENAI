@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestify — Protótipo navegável</title>
+<style>
+:root{--bg:#1f1f1f;--panel:#252525;--field:#292929;--border:#777;--text:#ddd;--muted:#aaa;--button:#555;--button-hover:#686868;--accent:#9a9a9a}
+*{box-sizing:border-box}
+body{margin:0;background:#151515;color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding:22px}
+.demo{max-width:1050px;margin:0 auto}
+.demo-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.demo-head strong{font-size:18px;font-weight:500}
+.demo-head span{font-size:12px;color:var(--muted)}
+.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.nav button{border:1px solid #555;background:#292929;color:#ddd;padding:9px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.nav button.active,.nav button:hover{background:#555;border-color:#888}
+.window{background:var(--bg);border:2px solid #718091;min-height:570px;position:relative;display:flex;justify-content:center;align-items:flex-start;padding:28px 24px 30px;box-shadow:0 0 0 1px #333 inset}
+.window:before{content:"";position:absolute;inset:5px;border:1px solid #555;pointer-events:none}
+.screen{display:none;width:100%;max-width:650px;position:relative;z-index:1}
+.screen.active{display:block}
+.screen.welcome.active{display:flex}
+.screen.welcome:not(.active){display:none}
+h1{font-size:23px;font-weight:400;text-align:center;margin:0 0 38px;color:#ddd}
+.welcome{min-height:490px;display:flex;flex-direction:column;align-items:center}
+.welcome h1{font-size:36px;margin-top:8px;margin-bottom:95px}
+button.primary{background:var(--button);border:0;color:#eee;border-radius:7px;padding:6px 18px;min-width:84px;cursor:pointer}
+button.primary:hover{background:var(--button-hover)}
+.start{width:172px}
+.fields{max-width:490px;margin:0 auto}
+.field{display:grid;grid-template-columns:190px minmax(70px,1fr);align-items:center;gap:16px;margin:0 0 14px}
+label{text-align:right;font-size:13px;color:#d0d0d0}
+input,select{height:23px;background:var(--field);border:1px solid #444;color:#ddd;padding:2px 6px;min-width:0;font:13px Arial}
+input.short{max-width:34px}
+input.medium{max-width:105px}
+input.long{max-width:240px}
+input.wide{max-width:270px}
+select{width:76px;border-radius:4px}
+.actions{display:flex;justify-content:center;gap:32px;margin:42px 0 40px}
+.actions button{min-width:85px}
+.output{width: min(380px,100%);height:86px;background:#262626;border:1px solid #383838;margin:0 auto;color:#ddd;padding:9px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.cash .fields{margin-top:42px}
+.cash .actions{margin-top:82px}
+.time .actions{margin-top:34px}
+.flow .actions{margin-top:60px}
+.flow h1{margin-bottom:42px}
+.status{min-height:16px;text-align:center;color:#bdbdbd;font-size:11px;margin-top:10px}
+@media(max-width:600px){body{padding:12px}.window{min-height:560px;padding:24px 12px}.field{grid-template-columns:145px minmax(70px,1fr);gap:8px}.actions{gap:10px;flex-wrap:wrap}.nav button{flex:1 1 130px}h1{font-size:19px}.welcome h1{font-size:32px}}
+input[readonly]{background:#202020;color:#aaa;cursor:default}
+</style>
+</head>
+<body>
+<div class="demo">
+  <div class="demo-head">
+    <strong>Gestify · Protótipo navegável</strong>
+    <span>Controles acima da tela servem apenas para navegar pela demonstração.</span>
+  </div>
+  <nav class="nav" aria-label="Navegação da demonstração">
+    <button class="active" data-go="home">Tela inicial</button>
+    <button class="active" data-go="products">Produtos</button>
+    <button data-go="employees">Funcionários</button>
+    <button data-go="cash">Caixa</button>
+    <button data-go="time">Registro de ponto</button>
+    <button data-go="flow">Entrada ou saída de caixa</button>
+  </nav>
+  <main class="window">
+    <section class="screen welcome active" id="home">
+      <h1>Gestify</h1>
+      <button class="primary start" data-go="products">Iniciar</button>
+    </section>
+    <section class="screen" id="products">
+      <h1>Cadastro, Edição e Consulta de Produto</h1>
+      <form class="fields" data-form="products">
+        <div class="field"><label for="p-id">ID do Produto:</label><input id="p-id" class="short" /></div>
+        <div class="field"><label for="p-name">Nome do Produto:</label><input id="p-name" class="long" /></div>
+        <div class="field"><label for="p-desc">Descrição do produto:</label><input id="p-desc" class="wide" /></div>
+        <div class="field"><label for="p-value">Valor do Produto:</label><input id="p-value" class="medium" /></div>
+        <div class="field"><label for="p-qty">Quantidade em Estoque:</label><input id="p-qty" class="short" /></div>
+        <div class="actions">
+          <button class="primary" type="button" data-action="confirm" data-screen="products">Confirmar</button>
+          <button class="primary" type="reset">Limpar</button>
+          <button class="primary" type="button" data-action="edit" data-screen="products">Editar</button>
+          <button class="primary" type="button" data-action="list" data-screen="products">Listar</button>
+        </div>
+      </form>
+      <div class="output" id="products-output" aria-live="polite"></div>
+      <div class="status" id="products-status"></div>
+    </section>
+
+    <section class="screen" id="employees">
+      <h1>Cadastro, Edição e Consulta de Funcionário</h1>
+      <form class="fields" data-form="employees">
+        <div class="field"><label for="e-id">ID do Funcionário:</label><input id="e-id" class="short" /></div>
+        <div class="field"><label for="e-name">Nome do Funcionário:</label><input id="e-name" class="long" /></div>
+        <div class="field"><label for="e-birth">Data de Nascimento:</label><input id="e-birth" class="medium" /></div>
+        <div class="field"><label for="e-admission">Data de Admissão:</label><input id="e-admission" class="medium" /></div>
+        <div class="field"><label for="e-hours">Jornada de Trabalho diária (Em horas):</label><input id="e-hours" class="short" /></div>
+        <div class="field"><label for="e-salary">Salário do Funcionário:</label><input id="e-salary" class="medium" /></div>
+        <div class="actions">
+          <button class="primary" type="button" data-action="confirm" data-screen="employees">Confirmar</button>
+          <button class="primary" type="reset">Limpar</button>
+          <button class="primary" type="button" data-action="edit" data-screen="employees">Editar</button>
+          <button class="primary" type="button" data-action="list" data-screen="employees">Listar</button>
+        </div>
+      </form>
+      <div class="output" id="employees-output" aria-live="polite"></div>
+      <div class="status" id="employees-status"></div>
+    </section>
+
+    <section class="screen cash" id="cash">
+      <h1>Cadastro e Consulta do Caixa</h1>
+      <form class="fields" data-form="cash">
+        <div class="field"><label for="c-id">ID do Caixa:</label><input id="c-id" class="short" /></div>
+        <div class="field"><label for="c-total">Valor Total do Caixa:</label><input id="c-total" class="medium" /></div>
+        <div class="actions">
+          <button class="primary" type="button" data-action="confirm" data-screen="cash">Confirmar</button>
+          <button class="primary" type="reset">Limpar</button>
+          <button class="primary" type="button" data-action="list" data-screen="cash">Listar</button>
+        </div>
+      </form>
+      <div class="status" id="cash-status"></div>
+    </section>
+
+    <section class="screen time" id="time">
+      <h1>Registro de Ponto do Funcionário</h1>
+      <form class="fields" data-form="time">
+        <div class="field"><label for="t-id">ID do Registro:</label><input id="t-id" class="short" /></div>
+        <div class="field"><label for="t-employee">ID do Funcionário:</label><input id="t-employee" class="short" /></div>
+        <div class="field"><label for="t-date">Data e Hora do Registro:</label><input id="t-date" class="medium" /></div>
+        <div class="field"><label for="t-type">Tipo de Registro:</label><select id="t-type"><option>Entrada</option><option>Saída</option></select></div>
+        <div class="actions">
+          <button class="primary" type="button" data-action="confirm" data-screen="time">Confirmar</button>
+          <button class="primary" type="reset">Limpar</button>
+          <button class="primary" type="button" data-action="list" data-screen="time">Listar</button>
+        </div>
+      </form>
+      <div class="output" id="time-output" aria-live="polite"></div>
+      <div class="status" id="time-status"></div>
+    </section>
+
+    <section class="screen flow" id="flow">
+      <h1>Registro de Entrada ou Saída de Caixa</h1>
+      <form class="fields" data-form="flow">
+        <div class="field"><label for="f-id">ID do Registro:</label><input id="f-id" class="short" /></div>
+        <div class="field"><label for="f-value">Valor:</label><input id="f-value" class="medium" /></div>
+        <div class="field"><label for="f-date">Data e Hora do Registro:</label><input id="f-date" class="medium" /></div>
+        <div class="field"><label for="f-type">Tipo de Registro:</label><select id="f-type"><option>Entrada</option><option>Saída</option></select></div>
+        <div class="actions">
+          <button class="primary" type="button" data-action="confirm" data-screen="flow">Confirmar</button>
+          <button class="primary" type="reset">Limpar</button>
+        </div>
+      </form>
+      <div class="status" id="flow-status"></div>
+    </section>
+  </main>
+</div>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+const navButtons=[...document.querySelectorAll('.nav button')];
+function go(id){
+  screens.forEach(s=>s.classList.toggle('active',s.id===id));
+  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+const records={products:[],employees:[],cash:[],time:[],flow:[]};
+const fields={
+ products:['p-id','p-name','p-desc','p-value','p-qty'],
+ employees:['e-id','e-name','e-birth','e-admission','e-hours','e-salary'],
+ cash:['c-id','c-total'],
+ time:['t-id','t-employee','t-date','t-type'],
+ flow:['f-id','f-value','f-date','f-type']
+};
+const editableKeys=['products','employees'];
+const editing={products:null,employees:null};
+function lock(key,locked){
+ fields[key].slice(1).forEach(id=>document.getElementById(id).readOnly=locked);
+}
+function cancelEdit(key){
+ editing[key]=null;
+ document.getElementById(fields[key][0]).readOnly=false;
+ lock(key,false);
+}
+editableKeys.forEach(key=>{
+ document.getElementById(fields[key][0]).addEventListener('input',()=>{
+  cancelEdit(key);
+  const found=records[key].some(r=>r[0]===values(key)[0]);
+  lock(key,found);
+  if(found) fields[key].slice(1).forEach(id=>document.getElementById(id).value='');
+  document.getElementById(key+'-status').textContent=found?'ID já cadastrado. Clique em Listar para consultar ou Editar para alterar.':'';
+ });
+});
+function values(key){return fields[key].map(id=>document.getElementById(id).value.trim())}
+function render(key){
+ const out=document.getElementById(key+'-output');
+ if(!out)return;
+ out.textContent=records[key].map((r,i)=>`${i+1}. ${r.join(' | ')}`).join('\n') || 'Nenhum registro cadastrado.';
+}
+document.querySelectorAll('[data-action="confirm"]').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.screen, v=values(key);
+ if(editableKeys.includes(key)&&records[key].some(r=>r[0]===v[0])&&editing[key]!==v[0]){
+ document.getElementById(key+'-status').textContent='ID já cadastrado. Clique em Editar para alterar.';return;
+ }
+ if(v.some(x=>!x)){document.getElementById(key+'-status').textContent='Preencha os campos da tela antes de confirmar.';return;}
+ const existingIndex=records[key].findIndex(r=>r[0]===v[0]);
+ if(existingIndex>=0){
+  if(!editableKeys.includes(key)||editing[key]!==v[0]){
+   document.getElementById(key+'-status').textContent='ID já cadastrado. Alterações somente pelo botão Editar, quando disponível.';
+   return;
+  }
+  records[key][existingIndex]=v;
+ }else{
+  if(editableKeys.includes(key)&&editing[key]!==null)return;
+  records[key].push(v);
+ }
+ if(editableKeys.includes(key)){cancelEdit(key);lock(key,true);}
+ document.getElementById(key+'-status').textContent='Registro demonstrativo confirmado.';
+ if(key==='cash') document.getElementById('cash-status').textContent='Cadastro demonstrativo confirmado.';
+ if(key==='flow') document.getElementById('flow-status').textContent='Movimentação demonstrativa registrada.';
+}));
+document.querySelectorAll('[data-action="list"]').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.screen;
+ if(editableKeys.includes(key)){
+  cancelEdit(key);
+  const id=values(key)[0];
+  const out=document.getElementById(key+'-output');
+  const rows=id?records[key].filter(r=>r[0]===id):records[key];
+  out.textContent=rows.map(r=>r.join(' | ')).join('\n')||'Nenhum registro encontrado.';
+  fields[key].slice(1).forEach(id=>document.getElementById(id).value='');
+  lock(key,true);
+ }else render(key);
+ document.getElementById(key+'-status').textContent='Registros demonstrativos exibidos.';
+}));
+document.querySelectorAll('[data-action="edit"]').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.screen;
+ const idInput=fields[key][0];
+ const wanted=document.getElementById(idInput).value.trim();
+ const found=records[key].find(r=>r[0]===wanted);
+ const status=document.getElementById(key+'-status');
+ if(!wanted){status.textContent='Informe o ID para localizar o registro.';return;}
+ if(!found){status.textContent='Nenhum registro encontrado com esse ID.';return;}
+ editing[key]=wanted;
+ document.getElementById(idInput).readOnly=true;
+ lock(key,false);
+ fields[key].forEach((id,i)=>{document.getElementById(id).value=found[i]||'';});
+ status.textContent='Dados carregados para edição. Altere os campos e clique em Confirmar.';
+}));
+document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',e=>e.preventDefault()));
+document.querySelectorAll('form').forEach(form=>form.addEventListener('reset',()=>{
+ const key=form.dataset.form;
+ if(editableKeys.includes(key))cancelEdit(key);
+ setTimeout(()=>{const status=document.getElementById(key+'-status');if(status)status.textContent='';},0);
+}));
+</script>
+</body>
+</html>
