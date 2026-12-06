@@ -1,0 +1,7 @@
+Foi utilizada a ferramenta de Inteligência Artificial ChatGPT para converter o documento “Proposta de valor e modelagem da solução” do formato Markdown (.md) para texto simples (.txt).
+
+A solicitação consistiu em preservar integralmente o conteúdo original, adaptando apenas sua formatação. A ferramenta realizou a conversão das tabelas para o padrão ASCII, o alinhamento das colunas, a padronização dos títulos e subtítulos, a indentação das listas e a remoção das marcações específicas do Markdown, utilizando a codificação UTF-8.
+
+A Inteligência Artificial também foi utilizada para a geração das representações visuais do Lean Canvas, da Proposta de Valor e do Perfil do Cliente. Todas as informações, escolhas e definições apresentadas nessas representações foram estabelecidas previamente pelo autor do trabalho, sendo a ferramenta responsável exclusivamente pela organização visual e pela geração das imagens.
+
+Dessa forma, a utilização da Inteligência Artificial teve finalidade exclusivamente técnica, visual e de formatação, sem interferir nas decisões, nas análises, na definição da proposta de valor ou na modelagem conceitual da solução.

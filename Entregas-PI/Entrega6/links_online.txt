@@ -1,0 +1,9 @@
+Gestify - Engenharia de Requisitos (versao alinhada ao README do sistema)
+
+Catalogo de Requisitos: https://claude.ai/artifact/GKE2bFAjMAnuyVtAouFHo3
+ERS: https://claude.ai/artifact/NEunGGZ2sKDvZymUvFY6ST
+Diagramas UML: https://claude.ai/artifact/XHh8y97F2np5EHS8YXQwEj
+Matriz de Rastreabilidade: https://claude.ai/artifact/SXYdUjj4tHzcFq3NB865eS
+Processo de Engenharia de Requisitos: https://claude.ai/artifact/6zZS4jC822cbVSGCHEGGaE
+Registro de Uso de IA: https://claude.ai/artifact/3mCDQ4CgNARAT2Bm398NA7
+Slides: https://claude.ai/artifact/DbWqx3b9XTWq5DjXiiMhr9

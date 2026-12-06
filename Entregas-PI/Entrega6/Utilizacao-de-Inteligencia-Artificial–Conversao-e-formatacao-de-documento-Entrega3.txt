@@ -1,0 +1,5 @@
+Foi utilizada a ferramenta de Inteligência Artificial ChatGPT para converter o documento “Pesquisa de anterioridade, benchmarking e referências” do formato Markdown (.md) para texto simples (.txt).
+
+A solicitação consistiu em preservar integralmente o conteúdo original, adaptando apenas sua formatação. A ferramenta realizou a conversão das tabelas para o padrão ASCII, o alinhamento das colunas, a padronização dos títulos e subtítulos, a indentação das listas e a remoção das marcações específicas do Markdown, utilizando a codificação UTF-8.
+
+A utilização da Inteligência Artificial teve finalidade exclusivamente técnica e de formatação, sem interferir na pesquisa, nas análises, nas referências ou nas conclusões desenvolvidas pelo grupo.
