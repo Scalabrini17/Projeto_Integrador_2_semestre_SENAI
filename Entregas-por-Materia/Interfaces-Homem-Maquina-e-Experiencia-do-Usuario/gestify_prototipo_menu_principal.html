@@ -47,26 +47,48 @@ select{width:76px;border-radius:4px}
 .status{min-height:16px;text-align:center;color:#bdbdbd;font-size:11px;margin-top:10px}
 @media(max-width:600px){body{padding:12px}.window{min-height:560px;padding:24px 12px}.field{grid-template-columns:145px minmax(70px,1fr);gap:8px}.actions{gap:10px;flex-wrap:wrap}.nav button{flex:1 1 130px}h1{font-size:19px}.welcome h1{font-size:32px}}
 input[readonly]{background:#202020;color:#aaa;cursor:default}
+
+:root{--bg:#d4d7dc;--panel:#e5e6e9;--field:#fff;--border:#858585;--text:#000;--muted:#333;--button:#e5e6e9;--button-hover:#f5f5f5;--accent:#555}
+body{background:#f0f0f0}
+.window{border:1px solid #999;box-shadow:none}
+.window:before{display:none}
+h1,label{color:#000}
+button.primary{color:#000;border:1px solid #858585;border-radius:4px;background:linear-gradient(#fff,#dce0e5);padding:5px 17px}
+button.primary:hover{background:#f5f5f5}
+input,select{background:#fff;color:#000;border:1px solid #858585}
+input[readonly]{background:#e5e6e9;color:#333}
+.output{background:#fff;color:#000;border:1px solid #858585}
+.status{color:#333}
+.menu{text-align:center;min-height:490px}
+.menu h1{margin:0 0 8px;font-size:26px}
+.menu p{margin:0 0 44px;font-size:14px}
+.menu-options{display:flex;flex-direction:column;align-items:center;gap:20px}
+.menu-options button{width:220px;max-width:100%;min-height:27px}
+.menu-options .exit{margin-top:22px;width:240px}
+.close-window{position:absolute;top:0;right:0;width:40px;height:26px;border:0;background:#eee;color:#111;font-size:20px;cursor:pointer;z-index:3}
+.close-window:hover{background:#ccc}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="demo">
-  <div class="demo-head">
-    <strong>Gestify · Protótipo navegável</strong>
-    <span>Controles acima da tela servem apenas para navegar pela demonstração.</span>
-  </div>
-  <nav class="nav" aria-label="Navegação da demonstração">
-    <button class="active" data-go="home">Tela inicial</button>
-    <button class="active" data-go="products">Produtos</button>
-    <button data-go="employees">Funcionários</button>
-    <button data-go="cash">Caixa</button>
-    <button data-go="time">Registro de ponto</button>
-    <button data-go="flow">Entrada ou saída de caixa</button>
-  </nav>
   <main class="window">
+    <button type="button" class="close-window" id="close-window" data-go="menu" aria-label="Fechar tela e retornar ao Menu Principal" hidden>×</button>
     <section class="screen welcome active" id="home">
       <h1>Gestify</h1>
-      <button class="primary start" data-go="products">Iniciar</button>
+      <button class="primary start" data-go="menu">Iniciar</button>
+    </section>
+    <section class="screen menu" id="menu">
+      <h1>Gestify</h1>
+      <p>Menu Principal</p>
+      <div class="menu-options">
+        <button class="primary" data-go="products">Gerenciamento de Produtos</button>
+        <button class="primary" data-go="employees">Cadastro de Funcionários</button>
+        <button class="primary" data-go="time">Registro de Ponto</button>
+        <button class="primary" data-go="cash">Cadastro e Consulta de Caixa</button>
+        <button class="primary" data-go="flow">Entrada e Saída de Caixa</button>
+        <button class="primary exit" data-go="home">Sair</button>
+      </div>
     </section>
     <section class="screen" id="products">
       <h1>Cadastro, Edição e Consulta de Produto</h1>
@@ -156,10 +178,13 @@ input[readonly]{background:#202020;color:#aaa;cursor:default}
 </div>
 <script>
 const screens=[...document.querySelectorAll('.screen')];
-const navButtons=[...document.querySelectorAll('.nav button')];
+const closeWindow=document.getElementById('close-window');
 function go(id){
   screens.forEach(s=>s.classList.toggle('active',s.id===id));
-  navButtons.forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+  closeWindow.hidden=(id==='home'||id==='menu');
+  const target=document.getElementById(id);
+  const first=target.querySelector('button,input,select');
+  if(first) first.focus();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 const records={products:[],employees:[],cash:[],time:[],flow:[]};
